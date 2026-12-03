@@ -1404,17 +1404,25 @@
             <div id="quiz-age-analysis" class="rounded-xl bg-[#E6F4F1]/65 border border-[#0B3B36]/10 px-3.5 py-2.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed"></div>
           </div>
 
-          <!-- BLOK 2: AKTIVITAS HARIAN (Filter + Pilihan Interaktif + Analisis Terkait Blok 1) -->
+          <!-- BLOK 2: AKTIVITAS HARIAN (Klik tombol Filter untuk buka/tutup pilihan + 1 pill aktif + analisis terkait) -->
           <div class="p-4 rounded-2xl bg-white border border-slate-200/90 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="text-xs sm:text-sm font-extrabold text-slate-900">2. Aktivitas Harian</div>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F4F7F5] border border-slate-200/80 text-[11px] font-bold text-[#0B3B36]">
+              <button type="button" id="btn-filter-activity" onclick="toggleFilterDrawer('activity')" aria-expanded="false"
+                class="btn-tactile inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F7F5] hover:bg-[#E6F4F1] border border-slate-200/90 text-xs font-bold text-[#0B3B36] cursor-pointer">
                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
                 <span>Filter</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="act-active-user-pill" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0B3B36] text-white text-xs sm:text-sm font-bold shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                <span id="act-active-user-label">Cukup Aktif</span>
               </span>
             </div>
 
-            <div class="flex flex-wrap gap-2">
+            <div id="filter-drawer-activity" class="hidden flex-wrap gap-2 pt-2 border-t border-slate-100">
               <button type="button" data-val="santai" onclick="selectQuizOption('activity', 'santai')" class="quiz-act-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#0B3B36] transition-all">Banyak Duduk / Santai</button>
               <button type="button" data-val="cukup" onclick="selectQuizOption('activity', 'cukup')" class="quiz-act-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#0B3B36] transition-all">Cukup Aktif</button>
               <button type="button" data-val="aktif" onclick="selectQuizOption('activity', 'aktif')" class="quiz-act-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#0B3B36] transition-all">Sangat Aktif / Olahraga</button>
@@ -1423,17 +1431,25 @@
             <div id="quiz-act-analysis" class="rounded-xl bg-[#E6F4F1]/65 border border-[#0B3B36]/10 px-3.5 py-2.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed"></div>
           </div>
 
-          <!-- BLOK 3: TUJUAN KONTROL GULA (Filter + Pilihan Interaktif + Analisis Terkait Blok 1 & 2) -->
+          <!-- BLOK 3: TUJUAN KONTROL GULA (Klik tombol Filter untuk buka/tutup pilihan + 1 pill aktif + analisis terkait) -->
           <div class="p-4 rounded-2xl bg-white border border-slate-200/90 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="text-xs sm:text-sm font-extrabold text-slate-900">3. Tujuan Kontrol Gula</div>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F4F7F5] border border-slate-200/80 text-[11px] font-bold text-[#0B3B36]">
+              <button type="button" id="btn-filter-goal" onclick="toggleFilterDrawer('goal')" aria-expanded="false"
+                class="btn-tactile inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F7F5] hover:bg-[#E6F4F1] border border-slate-200/90 text-xs font-bold text-[#0B3B36] cursor-pointer">
                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
                 <span>Filter</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="goal-active-user-pill" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0B3B36] text-white text-xs sm:text-sm font-bold shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                <span id="goal-active-user-label">Jaga Batas Aman Umum</span>
               </span>
             </div>
 
-            <div class="flex flex-wrap gap-2">
+            <div id="filter-drawer-goal" class="hidden flex-wrap gap-2 pt-2 border-t border-slate-100">
               <button type="button" data-val="umum" onclick="selectQuizOption('goal', 'umum')" class="quiz-goal-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#0B3B36] transition-all">Jaga Batas Aman Umum</button>
               <button type="button" data-val="kurangi" onclick="selectQuizOption('goal', 'kurangi')" class="quiz-goal-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#0B3B36] transition-all">Kurangi Minuman Manis</button>
               <button type="button" data-val="ketat" onclick="selectQuizOption('goal', 'ketat')" class="quiz-goal-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#0B3B36] transition-all">Kontrol Ketat / Diet</button>
@@ -1774,7 +1790,7 @@
 
   <!-- Data 200 Produk (34 Variabel) & Referensi Valid -->
   <script src="data.js"></script>
-  <!-- Logika Utama Sugar Check! v29 -->
+  <!-- Logika Utama Sugar Check! v29 (Revisi Filter Interaktif) -->
   <script src="app.js"></script>
 </body>
 </html>

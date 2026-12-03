@@ -22,3 +22,4 @@ Aplikasi web **Sugar Check!** berbasis `web-tahap revisi.zip` (UI/UX v13 web & H
 ## Pembaruan v29 (Kontrol & Analisis Takaran Gula Harian)
 - Blok **1. Kelompok Usia** menampilkan badge aktif yang mewakili pengguna + tombol *Ubah* serta deskripsi anjuran gula dasar sesuai usia.
 - Blok **2. Aktivitas Harian** dan **3. Tujuan Kontrol Gula** menggunakan kontrol *Filter* interaktif dengan deskripsi analisis yang saling berkaitan (1 → 2 → 3) hingga **Ringkasan Keterkaitan**.
+- Tombol **Filter** pada **2. Aktivitas Harian** dan **3. Tujuan Kontrol Gula** kini dapat diklik untuk membuka/menutup pilihan filter interaktif dan memperbarui analisis serta target gula harian secara langsung.

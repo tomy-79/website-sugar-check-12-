@@ -607,6 +607,19 @@ function getHarmonizedAgeInfo(age) {
   return { group: 'lansia', label: 'Lansia (50+ thn)' };
 }
 
+function toggleFilterDrawer(type) {
+  const drawer = document.getElementById(`filter-drawer-${type}`);
+  const btn = document.getElementById(`btn-filter-${type}`);
+  if (!drawer) return;
+  const isHidden = drawer.classList.toggle('hidden');
+  drawer.classList.toggle('flex', !isHidden);
+  if (btn) {
+    btn.setAttribute('aria-expanded', String(!isHidden));
+    btn.classList.toggle('bg-[#E6F4F1]', !isHidden);
+    btn.classList.toggle('border-[#0B3B36]', !isHidden);
+  }
+}
+
 function toggleAgePickerPanel() {
   const picker = document.getElementById('age-options-picker');
   const btn = document.getElementById('btn-toggle-age-picker');
@@ -694,6 +707,11 @@ function syncTargetQuizUI() {
   const navLim = document.getElementById('nav-daily-limit');
   const userAgePillLabel = document.getElementById('age-active-user-label');
   const userAgePillTag = document.getElementById('age-active-user-tag');
+  const actPillLabel = document.getElementById('act-active-user-label');
+  const goalPillLabel = document.getElementById('goal-active-user-label');
+  if (actPillLabel) actPillLabel.textContent = rec.actLabel;
+  if (goalPillLabel) goalPillLabel.textContent = rec.goalLabel;
+
   const ageBox = document.getElementById('quiz-age-analysis');
   const actBox = document.getElementById('quiz-act-analysis');
   const goalBox = document.getElementById('quiz-goal-analysis');
